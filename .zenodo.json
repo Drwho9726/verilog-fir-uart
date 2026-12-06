@@ -1,0 +1,21 @@
+{
+  "title": "verilog-fir-uart: synthesizable 16-tap symmetric FIR and UART TX/RX",
+  "description": "Parameterisable, synthesizable Verilog for a 16-tap symmetric fixed-point FIR (Q1.14, 8 multipliers, saturated output) and an 8N1 UART transmitter/receiver. Includes self-checking testbenches, bit-exact Python reference vectors, Icarus Verilog simulation and Yosys synthesis in CI. No hardware measurement or vendor timing closure is included.",
+  "creators": [
+    {
+      "name": "Drwho9726"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "Verilog",
+    "FIR filter",
+    "UART",
+    "Icarus Verilog",
+    "Yosys",
+    "digital design"
+  ],
+  "notes": "All results are simulation and generic-synthesis results. No FPGA board, vendor toolchain, timing closure or measured data is included."
+}

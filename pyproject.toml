@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verilog-fir-uart"
+version = "0.1.0"
+description = "Synthesizable 16-tap symmetric FIR and UART TX/RX with self-checking simulation and Yosys synthesis"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Drwho9726" }]
+keywords = ["Verilog", "FIR filter", "UART", "Icarus Verilog", "Yosys", "digital design"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Repository = "https://github.com/Drwho9726/verilog-fir-uart"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Keep typing.List/Tuple/Optional forms for explicit Python 3.9 compatibility.
+ignore = ["UP006", "UP007", "UP035", "UP045"]

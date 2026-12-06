@@ -1,0 +1,1 @@
+UART TEST PASSED (6 bytes, nominal CPB=50/50, error CPB=50/51)

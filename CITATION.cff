@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite this repository."
+title: "verilog-fir-uart: synthesizable 16-tap symmetric FIR and UART TX/RX"
+authors:
+  - family-names: "Drwho9726"
+version: 0.1.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/Drwho9726/verilog-fir-uart"
+keywords:
+  - Verilog
+  - FIR filter
+  - UART
+  - Icarus Verilog
+  - Yosys
+  - FPGA

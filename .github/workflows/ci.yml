@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hdl:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint Python
+        run: ruff check .
+
+      - name: Test Python reference model
+        run: python -m pytest -q
+
+      - name: Generate golden vectors
+        run: python scripts/gen_vectors.py
+
+      - name: Install HDL tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog yosys
+
+      - name: Simulate FIR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build results
+          iverilog -g2012 -o build/sim_fir rtl/fir_filter.v tb/tb_fir.v
+          vvp build/sim_fir | tee results/sim_fir.txt
+
+      - name: Simulate UART loopback (nominal + 2% baud error)
+        shell: bash
+        run: |
+          set -euo pipefail
+          iverilog -g2012 -o build/sim_uart rtl/uart_tx.v rtl/uart_rx.v tb/tb_uart.v
+          vvp build/sim_uart | tee results/sim_uart.txt
+
+      - name: Synthesize FIR with Yosys
+        shell: bash
+        run: |
+          set -euo pipefail
+          yosys -p "read_verilog -sv rtl/fir_filter.v; synth -top fir_filter -noabc; stat" \
+            | tee results/synth_fir.txt
+
+      - name: Synthesize UART TX with Yosys
+        shell: bash
+        run: |
+          set -euo pipefail
+          yosys -p "read_verilog -sv rtl/uart_tx.v; synth -top uart_tx -noabc; stat" \
+            | tee results/synth_uart_tx.txt
+
+      - name: Synthesize UART RX with Yosys
+        shell: bash
+        run: |
+          set -euo pipefail
+          yosys -p "read_verilog -sv rtl/uart_rx.v; synth -top uart_rx -noabc; stat" \
+            | tee results/synth_uart_rx.txt
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: verilog-fir-uart-results
+          path: results/
+          if-no-files-found: error

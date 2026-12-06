@@ -1,0 +1,866 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv rtl/fir_filter.v; synth -top fir_filter -noabc; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/fir_filter.v
+Parsing SystemVerilog input from `rtl/fir_filter.v' to AST representation.
+Generating RTLIL representation for module `\fir_filter'.
+Warning: Replacing memory \history with list of registers. See rtl/fir_filter.v:97
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \fir_filter
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \fir_filter
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $rtl/fir_filter.v:94$proc$22 in module fir_filter.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 27 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst in `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$64'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$62'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$60'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$59'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$57'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$55'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$54'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$52'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$50'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$49'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$47'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$45'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$44'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$42'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$40'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$39'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$37'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$35'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$34'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$32'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$30'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:80$proc$29'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:79$proc$27'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:78$proc$25'.
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+     1/21: $2\i[31:0]
+     2/21: $1\i[31:0]
+     3/21: $0\sample_out_valid[0:0]
+     4/21: $0\sample_valid_d[0:0]
+     5/21: $0\history[15][15:0]
+     6/21: $0\history[14][15:0]
+     7/21: $0\history[13][15:0]
+     8/21: $0\history[12][15:0]
+     9/21: $0\history[11][15:0]
+    10/21: $0\history[10][15:0]
+    11/21: $0\history[9][15:0]
+    12/21: $0\history[8][15:0]
+    13/21: $0\history[7][15:0]
+    14/21: $0\history[6][15:0]
+    15/21: $0\history[5][15:0]
+    16/21: $0\history[4][15:0]
+    17/21: $0\history[3][15:0]
+    18/21: $0\history[2][15:0]
+    19/21: $0\history[1][15:0]
+    20/21: $0\history[0][15:0]
+    21/21: $0\sample_out[15:0]
+Creating decoders for process `\fir_filter.$rtl/fir_filter.v:85$proc$12'.
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fir_filter.\product_ext[7]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$64'.
+No latch inferred for signal `\fir_filter.\product[7]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$62'.
+No latch inferred for signal `\fir_filter.\pair_sum[7]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$60'.
+No latch inferred for signal `\fir_filter.\product_ext[6]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$59'.
+No latch inferred for signal `\fir_filter.\product[6]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$57'.
+No latch inferred for signal `\fir_filter.\pair_sum[6]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$55'.
+No latch inferred for signal `\fir_filter.\product_ext[5]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$54'.
+No latch inferred for signal `\fir_filter.\product[5]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$52'.
+No latch inferred for signal `\fir_filter.\pair_sum[5]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$50'.
+No latch inferred for signal `\fir_filter.\product_ext[4]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$49'.
+No latch inferred for signal `\fir_filter.\product[4]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$47'.
+No latch inferred for signal `\fir_filter.\pair_sum[4]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$45'.
+No latch inferred for signal `\fir_filter.\product_ext[3]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$44'.
+No latch inferred for signal `\fir_filter.\product[3]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$42'.
+No latch inferred for signal `\fir_filter.\pair_sum[3]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$40'.
+No latch inferred for signal `\fir_filter.\product_ext[2]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$39'.
+No latch inferred for signal `\fir_filter.\product[2]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$37'.
+No latch inferred for signal `\fir_filter.\pair_sum[2]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$35'.
+No latch inferred for signal `\fir_filter.\product_ext[1]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$34'.
+No latch inferred for signal `\fir_filter.\product[1]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$32'.
+No latch inferred for signal `\fir_filter.\pair_sum[1]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$30'.
+No latch inferred for signal `\fir_filter.\product_ext[0]' from process `\fir_filter.$rtl/fir_filter.v:80$proc$29'.
+No latch inferred for signal `\fir_filter.\product[0]' from process `\fir_filter.$rtl/fir_filter.v:79$proc$27'.
+No latch inferred for signal `\fir_filter.\pair_sum[0]' from process `\fir_filter.$rtl/fir_filter.v:78$proc$25'.
+No latch inferred for signal `\fir_filter.\accumulator' from process `\fir_filter.$rtl/fir_filter.v:85$proc$12'.
+No latch inferred for signal `\fir_filter.\j' from process `\fir_filter.$rtl/fir_filter.v:85$proc$12'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fir_filter.\i' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$126' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\sample_out' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$129' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\sample_out_valid' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$132' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\sample_valid_d' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[0]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$138' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[1]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$141' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[2]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$144' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[3]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$147' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[4]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$150' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[5]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$153' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[6]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$156' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[7]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$159' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[8]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$162' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[9]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$165' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[10]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$168' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[11]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$171' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[12]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$174' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[13]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$177' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[14]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$180' with positive edge clock and positive level reset.
+Creating register for signal `\fir_filter.\history[15]' using process `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+  created $adff cell `$procdff$183' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$64'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$62'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$60'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$59'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$57'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$55'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$54'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$52'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$50'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$49'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$47'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$45'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$44'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$42'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$40'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$39'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$37'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$35'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$34'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$32'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$30'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:80$proc$29'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:79$proc$27'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:78$proc$25'.
+Found and cleaned up 4 empty switches in `\fir_filter.$rtl/fir_filter.v:94$proc$22'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:94$proc$22'.
+Removing empty process `fir_filter.$rtl/fir_filter.v:85$proc$12'.
+Cleaned up 4 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+<suppressed ~21 debug messages>
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+<suppressed ~5 debug messages>
+
+2.4. Executing CHECK pass (checking for obvious problems).
+Checking module fir_filter...
+Found and reported 0 problems.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+Removed 2 unused cells and 109 unused wires.
+<suppressed ~5 debug messages>
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 63 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 63 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 63 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~36 debug messages>
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 63 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$168 ($adff) from module fir_filter (D = \history[9], Q = \history[10]).
+Adding EN signal on $procdff$183 ($adff) from module fir_filter (D = \history[14], Q = \history[15]).
+Adding EN signal on $procdff$150 ($adff) from module fir_filter (D = \history[3], Q = \history[4]).
+Adding EN signal on $procdff$153 ($adff) from module fir_filter (D = \history[4], Q = \history[5]).
+Adding EN signal on $procdff$159 ($adff) from module fir_filter (D = \history[6], Q = \history[7]).
+Adding EN signal on $procdff$180 ($adff) from module fir_filter (D = \history[13], Q = \history[14]).
+Adding EN signal on $procdff$129 ($adff) from module fir_filter (D = $procmux$120_Y, Q = \sample_out).
+Adding EN signal on $procdff$162 ($adff) from module fir_filter (D = \history[7], Q = \history[8]).
+Adding EN signal on $procdff$177 ($adff) from module fir_filter (D = \history[12], Q = \history[13]).
+Adding EN signal on $procdff$156 ($adff) from module fir_filter (D = \history[5], Q = \history[6]).
+Adding EN signal on $procdff$138 ($adff) from module fir_filter (D = \sample_in, Q = \history[0]).
+Adding EN signal on $procdff$174 ($adff) from module fir_filter (D = \history[11], Q = \history[12]).
+Adding EN signal on $procdff$141 ($adff) from module fir_filter (D = \history[0], Q = \history[1]).
+Adding EN signal on $procdff$165 ($adff) from module fir_filter (D = \history[8], Q = \history[9]).
+Adding EN signal on $procdff$144 ($adff) from module fir_filter (D = \history[1], Q = \history[2]).
+Adding EN signal on $procdff$171 ($adff) from module fir_filter (D = \history[10], Q = \history[11]).
+Adding EN signal on $procdff$147 ($adff) from module fir_filter (D = \history[2], Q = \history[3]).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+Removed 17 unused cells and 17 unused wires.
+<suppressed ~18 debug messages>
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 46 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Converting cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add) from unsigned to signed.
+Removed top 3 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Removed top 2 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Converting cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add) from unsigned to signed.
+Removed top 2 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Removed top 1 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Converting cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add) from unsigned to signed.
+Removed top 1 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$17 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$18 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$19 ($add).
+Removed top 3 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$20 ($add).
+Removed top 14 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:114$gt$23 ($gt).
+Removed top 20 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:114$gt$23 ($gt).
+Removed top 14 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:116$lt$24 ($lt).
+Removed top 20 bits (of 36) from port B of cell fir_filter.$rtl/fir_filter.v:116$lt$24 ($lt).
+Removed top 9 bits (of 16) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$28 ($mul).
+Removed top 9 bits (of 33) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$28 ($mul).
+Removed top 8 bits (of 16) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$33 ($mul).
+Removed top 8 bits (of 33) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$33 ($mul).
+Removed top 8 bits (of 15) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$38 ($mul).
+Removed top 8 bits (of 32) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$38 ($mul).
+Removed top 7 bits (of 15) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$43 ($mul).
+Removed top 7 bits (of 32) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$43 ($mul).
+Removed top 5 bits (of 16) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$48 ($mul).
+Removed top 5 bits (of 33) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$48 ($mul).
+Removed top 4 bits (of 15) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$53 ($mul).
+Removed top 4 bits (of 32) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$53 ($mul).
+Removed top 3 bits (of 16) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$58 ($mul).
+Removed top 3 bits (of 33) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$58 ($mul).
+Removed top 3 bits (of 15) from port B of cell fir_filter.$rtl/fir_filter.v:79$mul$63 ($mul).
+Removed top 3 bits (of 32) from port Y of cell fir_filter.$rtl/fir_filter.v:79$mul$63 ($mul).
+Removed top 9 bits (of 33) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Removed top 8 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Removed top 8 bits (of 34) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$14 ($add).
+Removed top 8 bits (of 34) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Removed top 8 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Removed top 8 bits (of 35) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$15 ($add).
+Removed top 8 bits (of 35) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add).
+Removed top 7 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add).
+Removed top 8 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$16 ($add).
+Removed top 8 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$17 ($add).
+Removed top 5 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$17 ($add).
+Removed top 7 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$17 ($add).
+Removed top 7 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$18 ($add).
+Removed top 4 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$18 ($add).
+Removed top 6 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$18 ($add).
+Removed top 6 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$19 ($add).
+Removed top 3 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$19 ($add).
+Removed top 5 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$19 ($add).
+Removed top 5 bits (of 36) from port A of cell fir_filter.$rtl/fir_filter.v:88$add$20 ($add).
+Removed top 3 bits (of 33) from port B of cell fir_filter.$rtl/fir_filter.v:88$add$20 ($add).
+Removed top 4 bits (of 36) from port Y of cell fir_filter.$rtl/fir_filter.v:88$add$20 ($add).
+Removed top 4 bits (of 22) from port A of cell fir_filter.$rtl/fir_filter.v:114$gt$23 ($gt).
+Removed top 4 bits (of 22) from port A of cell fir_filter.$rtl/fir_filter.v:116$lt$24 ($lt).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fir_filter:
+  creating $macc model for $rtl/fir_filter.v:79$mul$63 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$61 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$58 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$56 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$53 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$51 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$48 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$46 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$43 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$41 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$38 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$36 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$33 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$31 ($add).
+  creating $macc model for $rtl/fir_filter.v:79$mul$28 ($mul).
+  creating $macc model for $rtl/fir_filter.v:78$add$26 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$20 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$19 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$18 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$17 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$16 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$15 ($add).
+  creating $macc model for $rtl/fir_filter.v:88$add$14 ($add).
+  merging $macc model for $rtl/fir_filter.v:79$mul$28 into $rtl/fir_filter.v:88$add$14.
+  merging $macc model for $rtl/fir_filter.v:79$mul$33 into $rtl/fir_filter.v:88$add$14.
+  merging $macc model for $rtl/fir_filter.v:88$add$14 into $rtl/fir_filter.v:88$add$15.
+  merging $macc model for $rtl/fir_filter.v:88$add$15 into $rtl/fir_filter.v:88$add$16.
+  merging $macc model for $rtl/fir_filter.v:88$add$16 into $rtl/fir_filter.v:88$add$17.
+  merging $macc model for $rtl/fir_filter.v:79$mul$48 into $rtl/fir_filter.v:88$add$17.
+  merging $macc model for $rtl/fir_filter.v:88$add$17 into $rtl/fir_filter.v:88$add$18.
+  merging $macc model for $rtl/fir_filter.v:88$add$18 into $rtl/fir_filter.v:88$add$19.
+  merging $macc model for $rtl/fir_filter.v:79$mul$58 into $rtl/fir_filter.v:88$add$19.
+  merging $macc model for $rtl/fir_filter.v:88$add$19 into $rtl/fir_filter.v:88$add$20.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$31.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$36.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$41.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$46.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$26.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$51.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$56.
+  creating $alu model for $macc $rtl/fir_filter.v:78$add$61.
+  creating $macc cell for $rtl/fir_filter.v:79$mul$53: $auto$alumacc.cc:427:replace_macc$201
+  creating $macc cell for $rtl/fir_filter.v:79$mul$43: $auto$alumacc.cc:427:replace_macc$202
+  creating $macc cell for $rtl/fir_filter.v:88$add$20: $auto$alumacc.cc:427:replace_macc$203
+  creating $macc cell for $rtl/fir_filter.v:79$mul$38: $auto$alumacc.cc:427:replace_macc$204
+  creating $macc cell for $rtl/fir_filter.v:79$mul$63: $auto$alumacc.cc:427:replace_macc$205
+  creating $alu model for $rtl/fir_filter.v:116$lt$24 ($lt): new $alu
+  creating $alu model for $rtl/fir_filter.v:114$gt$23 ($gt): new $alu
+  creating $alu cell for $rtl/fir_filter.v:114$gt$23: $auto$alumacc.cc:578:replace_alu$208
+  creating $alu cell for $rtl/fir_filter.v:116$lt$24: $auto$alumacc.cc:578:replace_alu$221
+  creating $alu cell for $rtl/fir_filter.v:78$add$61: $auto$alumacc.cc:578:replace_alu$228
+  creating $alu cell for $rtl/fir_filter.v:78$add$56: $auto$alumacc.cc:578:replace_alu$231
+  creating $alu cell for $rtl/fir_filter.v:78$add$51: $auto$alumacc.cc:578:replace_alu$234
+  creating $alu cell for $rtl/fir_filter.v:78$add$26: $auto$alumacc.cc:578:replace_alu$237
+  creating $alu cell for $rtl/fir_filter.v:78$add$46: $auto$alumacc.cc:578:replace_alu$240
+  creating $alu cell for $rtl/fir_filter.v:78$add$41: $auto$alumacc.cc:578:replace_alu$243
+  creating $alu cell for $rtl/fir_filter.v:78$add$36: $auto$alumacc.cc:578:replace_alu$246
+  creating $alu cell for $rtl/fir_filter.v:78$add$31: $auto$alumacc.cc:578:replace_alu$249
+  created 10 $alu and 5 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module fir_filter that may be considered for resource sharing.
+  Analyzing resource sharing options for $rtl/fir_filter.v:79$mul$28 ($mul):
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$19
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$18
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$17
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$16
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$15
+    Found cell that is never activated: $rtl/fir_filter.v:88$add$14
+    Found cell that is never activated: $rtl/fir_filter.v:79$mul$28
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $rtl/fir_filter.v:79$mul$33 ($mul):
+    Found cell that is never activated: $rtl/fir_filter.v:79$mul$33
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $rtl/fir_filter.v:79$mul$48 ($mul):
+    Found cell that is never activated: $rtl/fir_filter.v:79$mul$48
+    Cell is never active. Sharing is pointless, we simply remove it.
+  Analyzing resource sharing options for $rtl/fir_filter.v:79$mul$58 ($mul):
+    Found cell that is never activated: $rtl/fir_filter.v:79$mul$58
+    Cell is never active. Sharing is pointless, we simply remove it.
+Removing 10 cells in module fir_filter:
+  Removing cell $rtl/fir_filter.v:79$mul$58 ($mul).
+  Removing cell $rtl/fir_filter.v:79$mul$48 ($mul).
+  Removing cell $rtl/fir_filter.v:79$mul$33 ($mul).
+  Removing cell $rtl/fir_filter.v:79$mul$28 ($mul).
+  Removing cell $rtl/fir_filter.v:88$add$14 ($add).
+  Removing cell $rtl/fir_filter.v:88$add$15 ($add).
+  Removing cell $rtl/fir_filter.v:88$add$16 ($add).
+  Removing cell $rtl/fir_filter.v:88$add$17 ($add).
+  Removing cell $rtl/fir_filter.v:88$add$18 ($add).
+  Removing cell $rtl/fir_filter.v:88$add$19 ($add).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+<suppressed ~1 debug messages>
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 43 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 43 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+Removed 1 unused cells and 9 unused wires.
+<suppressed ~2 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 42 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+<suppressed ~1 debug messages>
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 57 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+Removed 15 unused cells and 15 unused wires.
+<suppressed ~16 debug messages>
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 42 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_filter.
+Performed a total of 0 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 42 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Removed a total of 0 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+
+2.19.10. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \pair_sum[5] * 11'01100110101 (17x11 bits, signed)
+  add \pair_sum[3] * 8'01001001 (17x8 bits, signed)
+  add \pair_sum[0] * 7'1000111 (17x7 bits, signed)
+  add \pair_sum[1] * 8'10110001 (17x8 bits, signed)
+  add \pair_sum[4] * 11'01011010101 (17x11 bits, signed)
+  add \pair_sum[6] * 13'0101000111111 (17x13 bits, signed)
+  add { \product_ext[2] [24:1] 1'0 } (25 bits, signed)
+  add { \product_ext[3] [25:1] 1'0 } (26 bits, signed)
+  add { \product_ext[5] [28:1] 1'0 } (29 bits, signed)
+  add { \product_ext[7] [29:1] 1'0 } (30 bits, signed)
+  add \pair_sum[2] * 7'1011101 (17x7 bits, signed)
+  add \pair_sum[7] * 12'011001011111 (17x12 bits, signed)
+Using template $paramod$ff0178cc1d5e4357e3291991720c393d6d4ad8c3\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$af987c41eb15cea3e227fb6b88cf36e74f01ad31\_90_alu for cells of type $alu.
+Using template $paramod$2470b7ea32c975a55c3ab8b283381b72d09e16d3\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011100 for cells of type $fa.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011001 for cells of type $fa.
+Using template $paramod$4868d58a04723871777326409a611fa912defcd8\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011000 for cells of type $fa.
+Using template $paramod$e82d3fc1811c5751348a3964470632b35a435fc7\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011101 for cells of type $fa.
+Using template $paramod$88ebedc0964674c5b2e447c66b33a42fc7e7abe0\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011111 for cells of type $fa.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3110 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_filter.
+<suppressed ~9640 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_filter'.
+Computing hashes of 7600 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7379 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7286 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7222 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7184 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7162 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7146 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7135 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7131 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+Computing hashes of 7130 cells of `\fir_filter'.
+Finding duplicate cells in `\fir_filter'.
+<suppressed ~1410 debug messages>
+Removed a total of 470 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_filter..
+Removed 470 unused cells and 1722 unused wires.
+<suppressed ~471 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fir_filter'. Setting top module to fir_filter.
+
+2.22.1. Analyzing design hierarchy..
+Top module:  \fir_filter
+
+2.22.2. Analyzing design hierarchy..
+Top module:  \fir_filter
+Removed 0 unused modules.
+
+2.23. Printing statistics.
+
+=== fir_filter ===
+
+        +----------Local Count, excluding submodules.
+        |
+     1058 wires
+    10072 wire bits
+       50 public wires
+     1085 public wire bits
+        6 ports
+       36 port bits
+     6660 cells
+     2747   $_AND_
+      272   $_DFFE_PP0P_
+        2   $_DFF_PP0_
+       32   $_MUX_
+       56   $_NOT_
+     1121   $_OR_
+     2430   $_XOR_
+
+2.24. Executing CHECK pass (checking for obvious problems).
+Checking module fir_filter...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== fir_filter ===
+
+        +----------Local Count, excluding submodules.
+        |
+     1058 wires
+    10072 wire bits
+       50 public wires
+     1085 public wire bits
+        6 ports
+       36 port bits
+     6660 cells
+     2747   $_AND_
+      272   $_DFFE_PP0P_
+        2   $_DFF_PP0_
+       32   $_MUX_
+       56   $_NOT_
+     1121   $_OR_
+     2430   $_XOR_
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: ebab19de1c, time: 0.24s, user: 0.24s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 31% 1x techmap (0 sec), 19% 30x opt_expr (0 sec), ...
