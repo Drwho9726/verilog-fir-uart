@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Language: Verilog](https://img.shields.io/badge/Language-Verilog-blue.svg)](rtl/)
 [![CI](https://github.com/Drwho9726/verilog-fir-uart/actions/workflows/ci.yml/badge.svg)](https://github.com/Drwho9726/verilog-fir-uart/actions/workflows/ci.yml)
 
@@ -172,7 +172,7 @@ Detailed formulas, width derivation and verification protocol: [`docs/technical-
 
 ## License and citation
 
-- Code and documentation: MIT, see [LICENSE](LICENSE).
+- First-party code and documentation: MIT + NO CLAUDE License (MITNC-1.0) (`LicenseRef-MITNC-1.0`), see [LICENSE](LICENSE).
 - Third-party tools and references: see [NOTICE.md](NOTICE.md).
 - Citation metadata: [CITATION.cff](CITATION.cff); `.zenodo.json` is ready for a Zenodo DOI after release.
 - Changelog: [CHANGELOG.md](CHANGELOG.md).

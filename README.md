@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | [English](README_EN.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Language: Verilog](https://img.shields.io/badge/Language-Verilog-blue.svg)](rtl/)
 [![CI](https://github.com/Drwho9726/verilog-fir-uart/actions/workflows/ci.yml/badge.svg)](https://github.com/Drwho9726/verilog-fir-uart/actions/workflows/ci.yml)
 
@@ -172,7 +172,7 @@ verilog-fir-uart/
 
 ## 许可与引用
 
-- 代码与文档：MIT，见 [LICENSE](LICENSE)。
+- 自有代码与文档：MIT + NO CLAUDE License (MITNC-1.0)（`LicenseRef-MITNC-1.0`），见 [LICENSE](LICENSE)。
 - 第三方工具与文献：见 [NOTICE.md](NOTICE.md)。
 - 引用信息：[CITATION.cff](CITATION.cff)；发布后可用 `.zenodo.json` 在 Zenodo 获取 DOI。
 - 版本记录：[CHANGELOG.md](CHANGELOG.md)。

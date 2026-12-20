@@ -1,6 +1,6 @@
 # 第三方组件与工具说明
 
-本仓库的 RTL、testbench 和 Python 参考模型以 MIT 许可证发布。以下工具不随仓库打包，由用户/CI 自行安装。
+本仓库的自有 RTL、testbench 和 Python 参考模型以 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）发布。以下工具不随仓库打包，由用户/CI 自行安装。
 
 ## Python 依赖
 
